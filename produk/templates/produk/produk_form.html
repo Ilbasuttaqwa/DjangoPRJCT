@@ -1,0 +1,19 @@
+{% extends 'produk/base.html' %}
+
+{% block title %}{{ judul_halaman }}{% endblock %}
+
+{% block content %}
+    <div class="heading">
+        <h1>{{ judul_halaman }}</h1>
+    </div>
+    <section class="card">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button class="button" type="submit">Simpan</button>
+                <a class="button button-secondary" href="{% url 'produk:daftar' %}">Batal</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

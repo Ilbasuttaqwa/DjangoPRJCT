@@ -1,0 +1,52 @@
+{% extends 'produk/base.html' %}
+
+{% block title %}Daftar Produk{% endblock %}
+
+{% block content %}
+    <div class="heading">
+        <div>
+            <h1>Daftar Produk</h1>
+            <p>Kelola data produk dan stok dengan mudah.</p>
+        </div>
+        <a class="button" href="{% url 'produk:tambah' %}">+ Tambah Produk</a>
+    </div>
+    <section class="card">
+        {% if produk_list %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Produk</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for produk in produk_list %}
+                            <tr>
+                                <td>
+                                    <strong>{{ produk.nama }}</strong>
+                                    {% if produk.deskripsi %}<br><span class="helptext">{{ produk.deskripsi|truncatechars:80 }}</span>{% endif %}
+                                </td>
+                                <td>Rp{{ produk.harga|floatformat:2 }}</td>
+                                <td>{{ produk.stok }}</td>
+                                <td>
+                                    <div class="actions">
+                                        <a class="button button-secondary" href="{% url 'produk:ubah' produk.pk %}">Ubah</a>
+                                        <a class="button button-danger" href="{% url 'produk:hapus' produk.pk %}">Hapus</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty">
+                <p>Belum ada produk yang ditambahkan.</p>
+                <a class="button" href="{% url 'produk:tambah' %}">Tambah Produk Pertama</a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
