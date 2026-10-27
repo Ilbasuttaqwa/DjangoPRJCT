@@ -1,1 +1,2 @@
+# Versi Django yang digunakan proyek; versi dipatok agar instalasi konsisten.
 Django==5.2.18

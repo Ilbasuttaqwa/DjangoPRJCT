@@ -2,6 +2,9 @@ import django.core.validators
 from django.db import migrations, models
 
 
+# Migrasi awal ini membuat tabel Produk sesuai definisi model saat dibuat.
+# File migrasi adalah riwayat skema database; perubahan berikutnya sebaiknya
+# dibuat dengan perintah ``makemigrations``, bukan mengubah riwayat ini sembarang.
 class Migration(migrations.Migration):
     initial = True
 

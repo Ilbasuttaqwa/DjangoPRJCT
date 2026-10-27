@@ -1,11 +1,4 @@
-"""
-ASGI config for config project.
-
-It exposes the ASGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/5.2/howto/deployment/asgi/
-"""
+"""Titik masuk ASGI untuk server yang mendukung aplikasi asinkron."""
 
 import os
 
@@ -13,4 +6,5 @@ from django.core.asgi import get_asgi_application
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
 
+# Server ASGI mencari objek bernama ``application`` untuk menjalankan Django.
 application = get_asgi_application()

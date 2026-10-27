@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
+# Deteksi file teks otomatis dan normalkan akhir baris menjadi LF.
 * text=auto

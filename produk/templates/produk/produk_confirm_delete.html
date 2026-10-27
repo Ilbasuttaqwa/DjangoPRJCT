@@ -1,5 +1,6 @@
 {% extends 'produk/base.html' %}
 
+{# GET hanya menampilkan konfirmasi; penghapusan baru diproses saat POST. #}
 {% block title %}Hapus Produk{% endblock %}
 
 {% block content %}
@@ -9,6 +10,7 @@
     <section class="card">
         <p>Yakin ingin menghapus produk <strong>{{ object.nama }}</strong>? Tindakan ini tidak dapat dibatalkan.</p>
         <form method="post">
+            {# Operasi perubahan data memakai POST dan dilindungi token CSRF. #}
             {% csrf_token %}
             <div class="form-actions">
                 <button class="button button-danger" type="submit">Ya, Hapus</button>

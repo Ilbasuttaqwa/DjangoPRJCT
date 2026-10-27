@@ -1,4 +1,7 @@
+# Virtual environment berisi dependensi lokal, bukan source proyek.
 .venv/
+# Cache Python tidak perlu disimpan di Git.
 __pycache__/
 *.py[cod]
+# Database lokal SQLite tidak ikut dibagikan atau ditimpa saat clone.
 db.sqlite3

@@ -1,13 +1,16 @@
 <!doctype html>
 <html lang="id">
 <head>
+    {# Metadata dasar membantu browser memilih encoding dan tata letak responsif. #}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}CRUD Produk{% endblock %}</title>
     <style>
+        /* Variabel dan aturan dasar yang berlaku di seluruh halaman. */
         :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2937; background: #f3f6fb; }
         * { box-sizing: border-box; }
         body { margin: 0; }
+        /* Header navigasi dan pembatas lebar konten halaman. */
         header { background: #fff; border-bottom: 1px solid #e5eaf1; }
         .container { width: min(100% - 32px, 1000px); margin: 0 auto; }
         .topbar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -17,12 +20,14 @@
         h1 { margin: 0; color: #172554; font-size: clamp(1.5rem, 4vw, 2rem); }
         p { line-height: 1.6; }
         .card { background: #fff; border: 1px solid #e5eaf1; border-radius: 12px; padding: 24px; box-shadow: 0 8px 24px #1725540a; }
+        /* Variasi tombol untuk aksi utama, sekunder, dan berisiko. */
         .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
         .button:hover { background: #1d4ed8; }
         .button-secondary { background: #eef2f7; color: #334155; }
         .button-secondary:hover { background: #e2e8f0; }
         .button-danger { background: #dc2626; }
         .button-danger:hover { background: #b91c1c; }
+        /* Tabel produk dan kelompok tombol aksi pada setiap baris. */
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; text-align: left; }
         th, td { padding: 14px 12px; border-bottom: 1px solid #e5eaf1; vertical-align: middle; }
@@ -31,6 +36,7 @@
         .actions { display: flex; gap: 8px; }
         .actions .button { min-height: 34px; padding: 6px 10px; font-size: .9rem; }
         .empty { padding: 36px 12px; color: #64748b; text-align: center; }
+        /* Form, petunjuk, pesan validasi, dan notifikasi. */
         form p { margin: 0 0 18px; }
         form label { display: block; margin-bottom: 7px; color: #334155; font-weight: 650; }
         input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
@@ -40,6 +46,7 @@
         .form-actions { display: flex; gap: 10px; margin-top: 22px; }
         .message { margin-bottom: 16px; padding: 12px 16px; border-radius: 8px; background: #dcfce7; color: #166534; }
         @media (max-width: 600px) {
+            /* Sesuaikan jarak dan susunan elemen pada layar kecil. */
             main { padding: 26px 0; }
             .heading { align-items: flex-start; flex-direction: column; }
             .card { padding: 18px; }
@@ -48,6 +55,7 @@
     </style>
 </head>
 <body>
+    {# Kerangka ini dipakai ulang oleh halaman lain melalui template inheritance. #}
     <header>
         <div class="container topbar">
             <a class="brand" href="{% url 'produk:daftar' %}">CRUD Produk</a>
@@ -55,11 +63,13 @@
         </div>
     </header>
     <main class="container">
+        {# messages menampilkan notifikasi sementara yang dibuat oleh Django. #}
         {% if messages %}
             {% for message in messages %}
                 <div class="message">{{ message }}</div>
             {% endfor %}
         {% endif %}
+        {# Halaman turunan memasukkan isi utamanya ke dalam block ini. #}
         {% block content %}{% endblock %}
     </main>
 </body>

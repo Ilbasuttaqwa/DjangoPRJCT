@@ -1,5 +1,6 @@
 {% extends 'produk/base.html' %}
 
+{# View create dan update mengirim judul berbeda melalui extra_context. #}
 {% block title %}{{ judul_halaman }}{% endblock %}
 
 {% block content %}
@@ -8,7 +9,9 @@
     </div>
     <section class="card">
         <form method="post">
+            {# Token CSRF melindungi form POST dari pengiriman lintas situs. #}
             {% csrf_token %}
+            {# ModelForm merender field, label, dan pesan validasi bersama-sama. #}
             {{ form.as_p }}
             <div class="form-actions">
                 <button class="button" type="submit">Simpan</button>

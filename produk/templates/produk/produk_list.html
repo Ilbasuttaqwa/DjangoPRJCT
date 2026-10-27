@@ -1,5 +1,6 @@
 {% extends 'produk/base.html' %}
 
+{# Template ini mengisi block dari base.html, bukan membuat kerangka halaman baru. #}
 {% block title %}Daftar Produk{% endblock %}
 
 {% block content %}
@@ -11,6 +12,7 @@
         <a class="button" href="{% url 'produk:tambah' %}">+ Tambah Produk</a>
     </div>
     <section class="card">
+        {# ListView menyediakan produk_list sesuai context_object_name di view. #}
         {% if produk_list %}
             <div class="table-wrap">
                 <table>
@@ -24,6 +26,7 @@
                     </thead>
                     <tbody>
                         {% for produk in produk_list %}
+                            {# Django otomatis melakukan HTML escaping pada nilai teks. #}
                             <tr>
                                 <td>
                                     <strong>{{ produk.nama }}</strong>
@@ -43,6 +46,7 @@
                 </table>
             </div>
         {% else %}
+            {# Tampilan alternatif ketika belum ada record produk di database. #}
             <div class="empty">
                 <p>Belum ada produk yang ditambahkan.</p>
                 <a class="button" href="{% url 'produk:tambah' %}">Tambah Produk Pertama</a>
